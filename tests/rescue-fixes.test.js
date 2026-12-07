@@ -132,22 +132,24 @@ describe('Rescue Package Fixes (Sprint 1 & Sprint 2)', () => {
       };
 
       const originalNavigator = global.navigator;
-      global.navigator = {
+      vi.stubGlobal('navigator', {
         ...originalNavigator,
         wakeLock: {
           request: vi.fn().mockResolvedValue(mockSentinel),
         },
-      };
+      });
 
-      const success = await requestWakeLock();
-      expect(success).toBe(true);
-      expect(isWakeLockActive()).toBe(true);
+      try {
+        const success = await requestWakeLock();
+        expect(success).toBe(true);
+        expect(isWakeLockActive()).toBe(true);
 
-      await releaseWakeLock();
-      expect(mockSentinel.release).toHaveBeenCalled();
-      expect(isWakeLockActive()).toBe(false);
-
-      global.navigator = originalNavigator;
+        await releaseWakeLock();
+        expect(mockSentinel.release).toHaveBeenCalled();
+        expect(isWakeLockActive()).toBe(false);
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
   });
 

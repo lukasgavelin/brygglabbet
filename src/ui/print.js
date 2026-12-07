@@ -89,7 +89,7 @@ function preparePrintView() {
     });
 
     const hopsHtml = sortedHops.map((h) => {
-      let useStr = '';
+      let useStr;
       if (h.use === 'kok') useStr = `${h.time || 0} min`;
       else if (h.use === 'whirlpool') {
         const wpTemp = h.whirlpoolTemp ? ` @ ${h.whirlpoolTemp}°C` : '';

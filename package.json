@@ -15,15 +15,19 @@
     "format": "prettier --write \"src/**/*.{js,css,html}\" \"tests/**/*.js\" \"*.md\""
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "@vitest/coverage-v8": "^4.1.12",
-    "eslint": "^9.39.5",
-    "globals": "^15.15.0",
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.2",
-    "vite": "^6.4.6",
+    "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob": "^15.0.2",
+    "minimatch": "^11.0.10"
   },
   "dependencies": {
     "lz-string": "^1.5.0",

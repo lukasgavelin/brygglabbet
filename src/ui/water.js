@@ -195,7 +195,7 @@ export function renderWaterPanel(waterResult) {
   const mobileRaEl = document.getElementById('mobile-w-ra-value');
   if (mobileRaEl) mobileRaEl.textContent = `${ra.toFixed(0)} ppm`;
 
-  let raDesc = '';
+  let raDesc;
   if (ra < -150) raDesc = 'Mycket låg – passar hoppy lagers';
   else if (ra < -50) raDesc = 'Låg – passar ljust öl, IPA';
   else if (ra < 50) raDesc = 'Neutral – allround';
@@ -223,7 +223,7 @@ export function renderWaterPanel(waterResult) {
   if (phEl) phEl.textContent = phText;
   if (mobilePhEl) mobilePhEl.textContent = phText;
 
-  let phDesc = '';
+  let phDesc;
   if (ph < 5.0) phDesc = '⚠️ För lågt – kan ge syrlig smak';
   else if (ph < 5.2) phDesc = 'Lågt – passar rostat öl';
   else if (ph < 5.5) phDesc = '✓ Optimalt för de flesta öl';

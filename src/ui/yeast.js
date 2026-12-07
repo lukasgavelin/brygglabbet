@@ -98,8 +98,8 @@ export function renderFermentationSummary() {
   const effectiveType = ferm.profile && ferm.profile !== 'auto' ? ferm.profile : (State.yeast?.type || 'ale');
   const coldCrash = Boolean(ferm.coldCrash);
 
-  let stagesStr = '';
-  let totalDays = 0;
+  let stagesStr;
+  let totalDays;
   if (effectiveType === 'lager') {
     stagesStr = '1. Primärjäsning (11°C, 10 dgr) → 2. Diacetylvila (17°C, 4 dgr) → 3. Kallagring (3°C, 14 dgr)';
     totalDays = 28;

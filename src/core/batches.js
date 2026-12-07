@@ -117,7 +117,7 @@ export function calculateFermentationSchedule({
   hops = [],
 } = {}) {
   const baseDate = brewDate || formatDateISO();
-  let stagesTemplate = [];
+  let stagesTemplate;
 
   if (Array.isArray(customStages) && customStages.length > 0) {
     stagesTemplate = customStages.map((s) => ({ ...s }));

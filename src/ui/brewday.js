@@ -693,7 +693,7 @@ export function renderBrewdayContent(recalculateCallback) {
       const boilHops = (State.hops || []).filter(h => h.use === 'kok' || h.use === 'whirlpool');
       const hopListHtml = boilHops.map((h, i) => {
         const checkId = `step-boil-hop-${i}`;
-        let useStr = '';
+        let useStr;
         if (h.use === 'kok') {
           useStr = `vid ${h.time} min kvar`;
         } else {
@@ -945,7 +945,7 @@ export function renderBrewdayContent(recalculateCallback) {
                     .map(
                       (h, i) => {
                         const id = `left-hop-${i}`;
-                        let useStr = '';
+                        let useStr;
                         if (h.use === 'kok') useStr = `${h.time} min`;
                         else if (h.use === 'whirlpool') {
                           const wpTemp = h.whirlpoolTemp || 85;
